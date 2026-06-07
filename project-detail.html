@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết bài tập – Portfolio Phùng Tiến Nam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo"><span></span> Phùng Tiến Nam</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Trang chủ</a></li>
+    <li><a href="projects.html" class="active">Bài tập</a></li>
+    <li><a href="summary.html">Tổng kết</a></li>
+  </ul>
+</nav>
+
+<div id="page-content"></div>
+
+<footer>
+  <p>© 2025 <strong>Phùng Tiến Nam</strong> · MSSV 25021907 · VNU1001_E252012 · UET – ĐHQGHN</p>
+</footer>
+
+<script>
+const projects = {
+  1: {
+    emoji: "🗂️",
+    thumbClass: "thumb-1",
+    title: "Thao tác tệp tin & thư mục",
+    tools: "Windows File Explorer",
+    goal: "Nắm vững các thao tác cơ bản với tệp tin và thư mục trên hệ điều hành Windows thông qua File Explorer: tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin.",
+    steps: [
+      "Mở File Explorer (Windows + E), truy cập ổ C: → Documents",
+      "Tạo thư mục mới: <code>ThucHanh_PhamHuuNgocMinh</code>",
+      "Tạo tệp <code>GhiChu.txt</code> → đổi tên thành <code>GhiChuQuanTrong.txt</code>",
+      "Tạo thư mục con <code>TaiLieu</code> bên trong",
+      "Thực hiện <strong>Copy & Paste</strong> tệp vào thư mục TaiLieu",
+      "Tạo tệp <code>DiChuyen.txt</code> → thực hiện <strong>Cut & Paste</strong> sang TaiLieu",
+      "Xóa tệp bằng Delete (vào Recycle Bin) và <strong>Shift+Delete</strong> (xóa vĩnh viễn)",
+      "Khôi phục tệp từ Recycle Bin bằng chức năng <strong>Restore</strong>"
+    ],
+    review: "Bài thực hành giúp tôi hiểu rõ sự khác biệt giữa Copy/Cut và giữa Delete thông thường với xóa vĩnh viễn — những thao tác tưởng đơn giản nhưng rất cần thiết trong môi trường học tập và làm việc số.",
+    tags: ["Windows", "File Explorer", "Quản lý tệp tin"]
+  },
+  2: {
+    emoji: "🔍",
+    thumbClass: "thumb-2",
+    title: "Tìm kiếm & đánh giá thông tin học thuật",
+    tools: "Google Scholar · Scopus · ScienceDirect",
+    goal: "Phát triển kỹ năng tìm kiếm thông tin học thuật hiệu quả trên các cơ sở dữ liệu khoa học uy tín; đồng thời rèn luyện khả năng đánh giá độ tin cậy và tính xác thực của nguồn tài liệu.",
+    steps: [
+      "Xác định chủ đề nghiên cứu: <strong>Ứng dụng AI trong ứng phó với biến đổi khí hậu</strong>",
+      "Tìm kiếm tài liệu từ nhiều nguồn: Google Scholar, ScienceDirect, Springer, Nature, IEEE",
+      "Thu thập 10 bài báo khoa học từ các tạp chí uy tín (Elsevier, Springer Nature, IOP Publishing…)",
+      "Đánh giá từng bài theo 4 tiêu chí: Tác giả & tổ chức, Nhà xuất bản, Trích dẫn & phương pháp, Tính cập nhật",
+      "Lập bảng so sánh độ tin cậy cho tất cả 10 nguồn",
+      "Nhận xét tổng quan và kết luận về chất lượng tài liệu"
+    ],
+    review: "Qua bài này tôi nhận ra không phải tài liệu nào trên Internet đều đáng tin cậy. Việc kiểm tra nhà xuất bản (Elsevier, Springer…), quy trình peer-review và tính cập nhật của tài liệu là những kỹ năng thiết yếu cho một sinh viên đại học.",
+    tags: ["Google Scholar", "Scopus", "ScienceDirect", "Đánh giá học thuật"]
+  },
+  3: {
+    emoji: "💬",
+    thumbClass: "thumb-3",
+    title: "Viết Prompt hiệu quả cho AI",
+    tools: "ChatGPT · Google Gemini",
+    goal: "Thực hành kỹ năng viết Prompt AI theo 3 cấp độ (cơ bản → cải tiến → nâng cao) cho các tác vụ học tập: tóm tắt nội dung, giải thích khái niệm và tạo câu hỏi ôn tập.",
+    steps: [
+      "<strong>Tác vụ 1 — Tóm tắt Giải Tích 2:</strong> So sánh Prompt cơ bản ("tóm tắt ngắn gọn") vs Prompt nâng cao (chỉ định vai trò giảng viên, yêu cầu 10 ý, định dạng gạch đầu dòng, phạm vi nội dung cụ thể)",
+      "<strong>Tác vụ 2 — Giải thích OOP:</strong> Từ prompt đơn giản đến prompt nâng cao yêu cầu định nghĩa + ví dụ thực tế + code Java + so sánh với lập trình thủ tục",
+      "<strong>Tác vụ 3 — Tạo câu hỏi ôn tập:</strong> Prompt cơ bản → cải tiến (5 trắc nghiệm + 5 tự luận) → nâng cao",
+      "So sánh chất lượng đầu ra giữa các cấp độ Prompt",
+      "Rút ra 5 nguyên tắc viết Prompt hiệu quả: rõ mục tiêu, chỉ định vai trò, đưa cấu trúc đầu ra, giới hạn phạm vi, xác định đối tượng"
+    ],
+    review: "Bài học quan trọng nhất là: AI không \"đọc được suy nghĩ\" — chất lượng câu trả lời phụ thuộc trực tiếp vào chất lượng câu hỏi. Một Prompt tốt cần rõ ràng về mục tiêu, vai trò, định dạng và giới hạn.",
+    tags: ["Prompt Engineering", "ChatGPT", "Gemini", "AI cho học tập"]
+  },
+  4: {
+    emoji: "🤝",
+    thumbClass: "thumb-4",
+    title: "Công cụ hợp tác trực tuyến",
+    tools: "Microsoft Planner · Google Docs · Google Drive · Messenger",
+    goal: "Thực hành sử dụng các công cụ quản lý dự án và hợp tác trực tuyến trong bối cảnh làm việc nhóm thực tế, với dự án video về chủ đề AI và Công nghệ số trong Nghệ thuật.",
+    steps: [
+      "<strong>Giai đoạn 1 (17–27/4):</strong> Nghiên cứu và xây dựng kịch bản trên Google Docs — cả 5 thành viên cùng chỉnh sửa, để lại comment góp ý",
+      "<strong>Giai đoạn 2 (27–28/4):</strong> Quay hình thuyết trình và thu âm cá nhân, tải file lên Google Drive đúng thư mục quy định",
+      "<strong>Giai đoạn 3 (17/4–2/5):</strong> Chỉnh sửa video, tải về và tải lên Drive",
+      "Sử dụng <strong>Microsoft Planner</strong> để theo dõi tiến độ, chuyển trạng thái task từ In Progress → Completed",
+      "Duy trì giao tiếp qua <strong>Messenger</strong>, ghim tin nhắn deadline quan trọng",
+      "Đề xuất dùng chế độ <strong>Suggesting</strong> trong Docs thay vì sửa trực tiếp để tránh xung đột"
+    ],
+    review: "Bài học thực tiễn: việc sử dụng đúng tính năng của từng công cụ (Suggesting mode trong Docs, ghim tin nhắn trong Messenger) giúp giảm đáng kể xung đột và nhầm lẫn trong làm việc nhóm. Năng suất cá nhân tăng khoảng 40% so với phương thức truyền thống.",
+    tags: ["Google Docs", "Google Drive", "MS Planner", "Làm việc nhóm"]
+  },
+  5: {
+    emoji: "✨",
+    thumbClass: "thumb-5",
+    title: "AI tạo sinh & sáng tạo nội dung số",
+    tools: "Google Gemini · DALL-E 3 · Canva AI",
+    goal: "Thực hành sử dụng các công cụ AI tạo sinh để sản xuất bộ nội dung số hoàn chỉnh: bài viết chuyên sâu + infographic + hình ảnh minh họa, với chủ đề giảm thiểu rác thải điện tử.",
+    steps: [
+      "<strong>Lên kế hoạch với Gemini:</strong> Prompt đóng vai chuyên gia môi trường, tạo dàn ý 4 phần cho bài viết về E-waste; sau đó bổ sung địa chỉ thu gom rác điện tử tại Việt Nam",
+      "<strong>Tạo hình ảnh với DALL-E 3:</strong> Prompt 3D render cây xanh mọc từ đống mạch điện cũ — so sánh với Stable Diffusion về tốc độ hiểu ý tưởng nghệ thuật",
+      "<strong>Thiết kế Infographic với Canva AI:</strong> Dùng Magic Morph (icon 3D), Magic Write (tóm tắt bullet), tích hợp ảnh DALL-E làm nền chủ đạo",
+      "<strong>Can thiệp thủ công (40% còn lại):</strong> Fact-check số liệu từ Liên Hợp Quốc, thêm câu chuyện cá nhân, color grading để đồng nhất màu sắc",
+      "Phân tích vai trò AI: ưu điểm (vượt nỗi sợ trang trắng, hiện thực hóa ý tưởng nhanh) và hạn chế (lỗi chữ tiếng Việt, không nhất quán nhân vật)",
+      "Ghi nguồn \"Generated by AI\" và xử lý vấn đề stereotype trong ảnh AI"
+    ],
+    review: "Trải nghiệm thú vị nhất là nhận ra quy trình sáng tạo đã chuyển dịch từ \"Làm tất cả mọi thứ\" sang \"Lựa chọn và Tinh chỉnh\". AI không thay thế người sáng tạo — nó là cộng sự giúp ta thực hiện ý tưởng nhanh hơn, để dành thời gian cho những quyết định sáng tạo thực sự.",
+    tags: ["Gemini", "DALL-E 3", "Canva AI", "Content Creation", "E-waste"]
+  },
+  6: {
+    emoji: "⚖️",
+    thumbClass: "thumb-6",
+    title: "Sử dụng AI có trách nhiệm trong học tập",
+    tools: "ChatGPT · Claude · Gemini",
+    goal: "Nghiên cứu chính sách AI của UET-VNU, thực hành sử dụng AI có liêm chính học thuật và xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm.",
+    steps: [
+      "<strong>Phần 1 — Nghiên cứu chính sách UET:</strong> Tổng hợp các hành vi được phép (tra cứu, sửa văn bản, hỗ trợ debug) và nghiêm cấm (nộp bài AI nguyên văn, gian lận thi cử)",
+      "<strong>Phần 2 — Nhật ký thực hành:</strong> Dùng ChatGPT xây dựng khung sườn bài thuyết trình 'Vai trò HTTT trong doanh nghiệp'",
+      "Bước 1: Brainstorming với AI → đánh giá cấu trúc 5 phần",
+      "Bước 2: Đào sâu nội dung → AI đưa số liệu McKinsey → <strong>kiểm chứng độc lập</strong> trên Google Scholar trước khi sử dụng",
+      "Bước 3: Trích dẫn AI minh bạch: ghi chú in-text + khai báo trong tài liệu tham khảo",
+      "<strong>Phần 3 — Đạo đức:</strong> Phân tích ranh giới hỗ trợ/gian lận, vấn đề bản quyền và tác động đến phát triển kỹ năng",
+      "Xây dựng <strong>7 nguyên tắc cá nhân</strong> về sử dụng AI có trách nhiệm"
+    ],
+    review: "Bài học quan trọng nhất: AI không nên là điểm đến — mà là điểm khởi đầu. Khi AI đưa ra số liệu (như con số McKinsey), việc kiểm chứng độc lập không phải là nghi ngờ AI mà là trách nhiệm của người học với tư duy phản biện.",
+    tags: ["AI Ethics", "Liêm chính học thuật", "ChatGPT", "UET Policy"]
+  }
+};
+
+function renderPage() {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id')) || 1;
+  const p = projects[id];
+  if (!p) { window.location.href = 'projects.html'; return; }
+
+  document.title = p.title + ' – Portfolio Phùng Tiến Nam';
+
+  const otherLinks = Object.entries(projects).map(([pid, proj]) =>
+    `<li><a href="project-detail.html?id=${pid}">
+      <span class="num">${pid}</span>${proj.title}
+    </a></li>`
+  ).join('');
+
+  const stepsHTML = p.steps.map(s => `<li>${s}</li>`).join('');
+  const tagsHTML = p.tags.map(t => `<span class="meta-tag">${t}</span>`).join('');
+
+  document.getElementById('page-content').innerHTML = `
+    <section class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Trang chủ</a><span>›</span>
+          <a href="projects.html">Bài tập</a><span>›</span>
+          Bài ${id}
+        </div>
+        <h1>${p.emoji} ${p.title}</h1>
+        <div class="detail-meta">
+          <span class="meta-tag">Bài ${id} / 6</span>
+          ${tagsHTML}
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-layout">
+      <div class="detail-content fade-up">
+        <h2>Mục tiêu</h2>
+        <p>${p.goal}</p>
+
+        <h2>Quá trình thực hiện</h2>
+        <ol>${stepsHTML}</ol>
+
+        <h2>Nhận xét cá nhân</h2>
+        <p>${p.review}</p>
+
+        <h2>Sản phẩm</h2>
+        <p>📎 File báo cáo đính kèm (xem trong hồ sơ nộp bài).</p>
+      </div>
+
+      <div class="detail-sidebar fade-up delay-2">
+        <div class="sidebar-card">
+          <h4>Thông tin chung</h4>
+          <div class="sidebar-row">
+            <span class="key">Môn học</span>
+            <span class="val">Nhập môn Công nghệ số & AI</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="key">Số bài</span>
+            <span class="val">Bài ${id} / 6</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="key">Công cụ</span>
+            <span class="val">${p.tools}</span>
+          </div>
+          <div class="sidebar-row">
+            <span class="key">Trạng thái</span>
+            <span class="val"><span class="status-dot">Đã hoàn thành</span></span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h4>Các bài tập khác</h4>
+          <ul class="other-projects">${otherLinks}</ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+renderPage();
+</script>
+</body>
+</html>
